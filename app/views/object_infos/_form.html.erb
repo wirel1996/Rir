@@ -1,0 +1,52 @@
+<%= form_with(model: [@category, @building_object, object_info], local: true) do |form| %>
+  <% if object_info.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(object_info.errors.count, "error") %> prohibited this object info from being saved:</h4>
+      <ul>
+        <% object_info.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group mb-3">
+    <%= form.label :identifier, "Идентификатор", class: "form-label" %>
+    <%= form.text_field :identifier, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :address, "Адрес", class: "form-label" %>
+    <%= form.text_field :address, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :area, "Площадь (м²)", class: "form-label" %>
+    <%= form.number_field :area, step: "0.01", class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :year_built, "Год постройки", class: "form-label" %>
+    <%= form.number_field :year_built, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :status, "Статус", class: "form-label" %>
+    <%= form.select :status, 
+        ["В эксплуатации", "На ремонте", "Аварийное состояние", "Снесен"], 
+        { include_blank: "Выберите статус" }, 
+        class: "form-select" %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= form.label :additional_info, "Дополнительная информация", class: "form-label" %>
+    <%= form.text_area :additional_info, class: "form-control", rows: 5 %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Сохранить", class: "btn btn-primary" %>
+    <%= link_to "Отмена", 
+        category_building_object_path(@category, @building_object), 
+        class: "btn btn-secondary" %>
+  </div>
+<% end %> 

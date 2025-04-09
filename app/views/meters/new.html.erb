@@ -1,0 +1,14 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Добавление прибора учета</h1>
+    <div>
+      <%= link_to 'Назад к объекту', category_building_object_path(@category, @building_object), class: 'btn btn-secondary' %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <%= render 'form', meter: @meter %>
+    </div>
+  </div>
+</div> 

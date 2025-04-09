@@ -1,0 +1,194 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><%= @building_object.name %></h1>
+    <div>
+      <%= link_to 'Редактировать', edit_category_building_object_path(@category, @building_object), class: 'btn btn-warning me-2' %>
+      <%= link_to 'Назад', category_path(@category), class: 'btn btn-secondary' %>
+    </div>
+  </div>
+
+  <% if @building_object.object_info.present? %>
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Информация об объекте</h5>
+        <%= link_to 'Редактировать информацию', edit_category_building_object_object_info_path(@category, @building_object, @building_object.object_info), class: 'btn btn-warning btn-sm' %>
+      </div>
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-sm-3">Адрес:</dt>
+          <dd class="col-sm-9"><%= @building_object.object_info.address %></dd>
+
+          <dt class="col-sm-3">Площадь:</dt>
+          <dd class="col-sm-9"><%= @building_object.object_info.area %> м²</dd>
+
+          <dt class="col-sm-3">Год постройки:</dt>
+          <dd class="col-sm-9"><%= @building_object.object_info.year_built %></dd>
+
+          <dt class="col-sm-3">Статус:</dt>
+          <dd class="col-sm-9"><%= @building_object.object_info.status %></dd>
+
+          <% if @building_object.object_info.additional_info.present? %>
+            <dt class="col-sm-3">Дополнительная информация:</dt>
+            <dd class="col-sm-9"><%= @building_object.object_info.additional_info %></dd>
+          <% end %>
+        </dl>
+      </div>
+    </div>
+  <% else %>
+    <div class="alert alert-info mb-4">
+      У объекта нет дополнительной информации.
+      <%= link_to 'Добавить информацию', new_category_building_object_object_info_path(@category, @building_object), class: 'alert-link' %>
+    </div>
+  <% end %>
+
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Приборы учета</h5>
+      <%= link_to 'Добавить прибор', new_category_building_object_meter_path(@category, @building_object), class: 'btn btn-success btn-sm' %>
+    </div>
+    <div class="card-body">
+      <% if @building_object.meters.any? %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Тип</th>
+                <th>Модель</th>
+                <th>Серийный номер</th>
+                <th>Дата поверки</th>
+                <th>Следующая поверка</th>
+                <th>Статус</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @building_object.meters.each do |meter| %>
+                <tr>
+                  <td><%= meter.meter_type_text %></td>
+                  <td><%= meter.model %></td>
+                  <td><%= meter.serial_number %></td>
+                  <td><%= l(meter.verification_date) %></td>
+                  <td><%= l(meter.next_verification_date) %></td>
+                  <td><%= meter.status_text %></td>
+                  <td>
+                    <%= link_to 'Показания', category_building_object_meter_readings_path(@category, @building_object, meter), class: 'btn btn-info btn-sm' %>
+                    <%= link_to 'Редактировать', edit_category_building_object_meter_path(@category, @building_object, meter), class: 'btn btn-warning btn-sm' %>
+                    <%= button_to 'Удалить', category_building_object_meter_path(@category, @building_object, meter), method: :delete, class: 'btn btn-danger btn-sm', form: { data: { turbo_confirm: 'Вы уверены?' } } %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="alert alert-info mb-0">
+          У объекта нет приборов учета.
+          <%= link_to 'Добавить прибор учета', new_category_building_object_meter_path(@category, @building_object), class: 'alert-link' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Последние показания</h5>
+      <div class="dropdown">
+        <button class="btn btn-success btn-sm dropdown-toggle" type="button" id="addReadingDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          Добавить показание
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="addReadingDropdown">
+          <% @building_object.meters.each do |meter| %>
+            <li>
+              <%= link_to "#{meter.meter_type_text} №#{meter.serial_number}", new_category_building_object_meter_reading_path(@category, @building_object, meter), class: 'dropdown-item' %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+    <div class="card-body">
+      <% if @building_object.meters.any? %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Счетчик</th>
+                <th>Значение</th>
+                <th>Дата снятия</th>
+                <th>Статус</th>
+                <th>Принято</th>
+                <th>Примечания</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @building_object.meters.each do |meter| %>
+                <% meter.readings.order(reading_date: :desc).limit(5).each do |reading| %>
+                  <tr>
+                    <td><%= "#{meter.meter_type_text} №#{meter.serial_number}" %></td>
+                    <td><%= reading.value %></td>
+                    <td><%= l(reading.reading_date) %></td>
+                    <td><%= t("readings.statuses.#{reading.status}") %></td>
+                    <td><%= reading.accepted_by %></td>
+                    <td><%= reading.notes %></td>
+                    <td>
+                      <%= link_to 'Редактировать', edit_category_building_object_meter_reading_path(@category, @building_object, meter, reading), class: 'btn btn-warning btn-sm' %>
+                      <%= button_to 'Удалить', category_building_object_meter_reading_path(@category, @building_object, meter, reading), method: :delete, class: 'btn btn-danger btn-sm ms-1', form: { data: { turbo_confirm: 'Вы уверены?' } } %>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="alert alert-info mb-0">
+          У объекта нет приборов учета.
+          <%= link_to 'Добавить прибор учета', new_category_building_object_meter_path(@category, @building_object), class: 'alert-link' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Пломбы</h5>
+      <%= link_to 'Добавить пломбу', new_category_building_object_seal_path(@category, @building_object), class: 'btn btn-success btn-sm' %>
+    </div>
+    <div class="card-body">
+      <% if @building_object.seals.any? %>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Номер</th>
+                <th>Дата установки</th>
+                <th>Тип</th>
+                <th>Установил</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @building_object.seals.order(installation_date: :desc).each do |seal| %>
+                <tr>
+                  <td><%= seal.number %></td>
+                  <td><%= l(seal.installation_date) %></td>
+                  <td><%= seal.seal_type_text %></td>
+                  <td><%= seal.installed_by %></td>
+                  <td>
+                    <%= link_to 'Редактировать', edit_category_building_object_seal_path(@category, @building_object, seal), class: 'btn btn-warning btn-sm' %>
+                    <%= button_to 'Удалить', category_building_object_seal_path(@category, @building_object, seal), method: :delete, class: 'btn btn-danger btn-sm ms-1', form: { data: { turbo_confirm: 'Вы уверены?' } } %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="alert alert-info mb-0">
+          У объекта нет пломб.
+          <%= link_to 'Добавить пломбу', new_category_building_object_seal_path(@category, @building_object), class: 'alert-link' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

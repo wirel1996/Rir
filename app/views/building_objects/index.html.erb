@@ -1,0 +1,81 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><%= @category.name %></h1>
+    <div>
+      <%= form_with(url: import_excel_category_building_objects_path(@category), multipart: true, class: 'd-inline-block me-2') do |form| %>
+        <div class="input-group">
+          <%= form.file_field :file, class: 'form-control', accept: '.xls,.xlsx' %>
+          <%= form.submit 'Импорт из Excel', class: 'btn btn-info' %>
+        </div>
+      <% end %>
+      <%= link_to 'Добавить объект', new_category_building_object_path(@category), class: 'btn btn-success' %>
+    </div>
+  </div>
+
+  <% if @building_objects.any? %>
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Название объекта</th>
+            <th>Адрес</th>
+            <th>Площадь</th>
+            <th>Год постройки</th>
+            <th>Статус</th>
+            <th style="width: 200px;">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @building_objects.each do |object| %>
+            <tr>
+              <td><%= object.name %></td>
+              <td><%= object.object_info&.address || "Не указан" %></td>
+              <td><%= object.object_info&.area ? "#{object.object_info.area} м²" : "Не указана" %></td>
+              <td><%= object.object_info&.year_built || "Не указан" %></td>
+              <td>
+                <% status_class = case object.object_info&.status
+                   when "В эксплуатации" then "success"
+                   when "На ремонте" then "warning"
+                   when "Аварийное состояние" then "danger"
+                   else "secondary"
+                   end %>
+                <span class="badge bg-<%= status_class %>">
+                  <%= object.object_info&.status || "Не указан" %>
+                </span>
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <%= link_to category_building_object_path(@category, object), class: 'btn btn-primary btn-sm', title: 'Просмотр' do %>
+                    <i class="bi bi-eye"></i>
+                  <% end %>
+                  <%= link_to edit_category_building_object_path(@category, object), class: 'btn btn-warning btn-sm', title: 'Редактировать' do %>
+                    <i class="bi bi-pencil"></i>
+                  <% end %>
+                  <%= link_to category_building_object_path(@category, object), 
+                      method: :delete, 
+                      data: { confirm: 'Вы уверены, что хотите удалить этот объект?' }, 
+                      class: 'btn btn-danger btn-sm',
+                      title: 'Удалить' do %>
+                    <i class="bi bi-trash"></i>
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle me-2"></i>
+      В этой категории пока нет объектов.
+    </div>
+  <% end %>
+
+  <div class="mt-3">
+    <%= link_to categories_path, class: 'btn btn-secondary' do %>
+      <i class="bi bi-arrow-left me-1"></i>
+      Назад к категориям
+    <% end %>
+  </div>
+</div>

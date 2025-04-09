@@ -1,0 +1,9 @@
+<div class="container mt-5">
+  <h4>
+    Редактирование показания для прибора учета
+    <%= @meter.model %> (<%= @meter.serial_number %>)
+  </h4>
+
+  <%= render 'form', reading: @reading %>
+  <%= link_to 'Назад', category_building_object_meter_readings_path(@category, @building_object, @meter), class: 'btn btn-secondary mt-3' %>
+</div> 

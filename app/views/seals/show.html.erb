@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Пломба №<%= @seal.number %></h1>
+    <div>
+      <%= link_to 'Редактировать', edit_seal_path(@seal), class: 'btn btn-warning me-2' %>
+      <%= link_to 'Назад', @seal.sealable, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Информация о пломбе</h5>
+      <dl class="row">
+        <dt class="col-sm-3">Номер пломбы</dt>
+        <dd class="col-sm-9"><%= @seal.number %></dd>
+
+        <dt class="col-sm-3">Дата установки</dt>
+        <dd class="col-sm-9"><%= l(@seal.installation_date) %></dd>
+
+        <dt class="col-sm-3">Установил</dt>
+        <dd class="col-sm-9"><%= @seal.installed_by %></dd>
+
+        <dt class="col-sm-3">Установлена на</dt>
+        <dd class="col-sm-9"><%= @seal.sealable_type %>: <%= @seal.sealable.to_s %></dd>
+
+        <% if @seal.notes.present? %>
+          <dt class="col-sm-3">Примечания</dt>
+          <dd class="col-sm-9"><%= @seal.notes %></dd>
+        <% end %>
+      </dl>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,29 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Категории</h1>
+    <div>
+      <%= link_to 'Создать организацию', new_organization_path, class: 'btn btn-primary me-2' %>
+      <%= link_to 'Создать категорию', new_category_path, class: 'btn btn-success' %>
+    </div>
+  </div>
+
+  <div class="row">
+    <% @categories.each do |category| %>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><%= category.name %></h5>
+            <% if category.description.present? %>
+              <p class="card-text"><%= category.description %></p>
+            <% end %>
+            <div class="d-flex justify-content-between">
+              <%= link_to 'Просмотр', category, class: 'btn btn-info btn-sm' %>
+              <%= link_to 'Редактировать', edit_category_path(category), class: 'btn btn-warning btn-sm' %>
+              <%= button_to 'Удалить', category, method: :delete, class: 'btn btn-danger btn-sm', form: { data: { turbo_confirm: 'Вы уверены?' } } %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

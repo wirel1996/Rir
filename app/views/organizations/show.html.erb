@@ -1,0 +1,106 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1><%= @organization.name %></h1>
+      <h4 class="text-muted">
+        <i class="<%= organization_type_icon(@organization.organization_type) %>"></i>
+        <%= t("organizations.types.#{@organization.organization_type}") %>
+      </h4>
+    </div>
+    <div>
+      <%= link_to 'Редактировать', edit_organization_path(@organization), class: 'btn btn-warning me-2' %>
+      <%= link_to 'Назад', organizations_path, class: 'btn btn-secondary' %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Основная информация</h5>
+          <dl class="row">
+            <dt class="col-sm-4">Полное название</dt>
+            <dd class="col-sm-8"><%= @organization.full_name %></dd>
+
+            <dt class="col-sm-4">ИНН</dt>
+            <dd class="col-sm-8"><%= @organization.inn %></dd>
+
+            <dt class="col-sm-4">ОГРН</dt>
+            <dd class="col-sm-8"><%= @organization.ogrn %></dd>
+
+            <dt class="col-sm-4">КПП</dt>
+            <dd class="col-sm-8"><%= @organization.kpp %></dd>
+
+            <dt class="col-sm-4">Статус</dt>
+            <dd class="col-sm-8">
+              <span class="badge <%= organization_status_class(@organization.status) %>">
+                <%= t("organizations.statuses.#{@organization.status}") %>
+              </span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Контактная информация</h5>
+          <dl class="row">
+            <dt class="col-sm-4">Адрес</dt>
+            <dd class="col-sm-8"><%= @organization.address %></dd>
+
+            <dt class="col-sm-4">Телефон</dt>
+            <dd class="col-sm-8"><%= @organization.phone %></dd>
+
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8">
+              <%= mail_to @organization.email if @organization.email.present? %>
+            </dd>
+
+            <dt class="col-sm-4">Веб-сайт</dt>
+            <dd class="col-sm-8">
+              <%= link_to @organization.website, @organization.website, target: '_blank' if @organization.website.present? %>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Руководство</h5>
+          <dl class="row">
+            <dt class="col-sm-4">Директор</dt>
+            <dd class="col-sm-8"><%= @organization.director_name %></dd>
+
+            <dt class="col-sm-4">Контактное лицо</dt>
+            <dd class="col-sm-8"><%= @organization.contact_person %></dd>
+
+            <dt class="col-sm-4">Телефон контакта</dt>
+            <dd class="col-sm-8"><%= @organization.contact_phone %></dd>
+
+            <dt class="col-sm-4">Email контакта</dt>
+            <dd class="col-sm-8">
+              <%= mail_to @organization.contact_email if @organization.contact_email.present? %>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <% if @organization.notes.present? %>
+      <div class="col-md-6">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">Примечания</h5>
+            <p class="card-text"><%= simple_format @organization.notes %></p>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div> 

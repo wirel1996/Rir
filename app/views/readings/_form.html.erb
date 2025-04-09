@@ -1,0 +1,32 @@
+<%= form_with(model: [@category, @building_object, @meter, reading]) do |form| %>
+  <% if reading.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(reading.errors.count, "error") %> prohibited this reading from being saved:</h4>
+      <ul>
+        <% reading.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :value, "Значение", class: "form-label" %>
+    <%= form.number_field :value, step: :any, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :reading_date, "Дата снятия показаний", class: "form-label" %>
+    <%= form.date_field :reading_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :notes, "Примечания", class: "form-label" %>
+    <%= form.text_area :notes, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.submit "Сохранить", class: "btn btn-primary" %>
+    <%= link_to "Отмена", category_building_object_meter_readings_path(@category, @building_object, @meter), class: "btn btn-secondary" %>
+  </div>
+<% end %> 

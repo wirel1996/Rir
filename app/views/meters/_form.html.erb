@@ -1,0 +1,57 @@
+<%= form_with(model: [@category, @building_object, meter], local: true) do |form| %>
+  <% if meter.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(meter.errors.count, "ошибка") %> не позволяет сохранить прибор учета:</h4>
+      <ul>
+        <% meter.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :model, "Модель прибора", class: "form-label" %>
+    <%= form.text_field :model, class: "form-control", list: "meter-models" %>
+    <datalist id="meter-models">
+      <% @existing_models.each do |model| %>
+        <option value="<%= model %>">
+      <% end %>
+    </datalist>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :meter_type, "Тип прибора", class: "form-label" %>
+    <%= form.select :meter_type, Meter.meter_types.keys.map { |type| [Meter.meter_types[type], type] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :serial_number, "Заводской номер", class: "form-label" %>
+    <%= form.text_field :serial_number, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :verification_date, "Дата поверки", class: "form-label" %>
+    <%= form.date_field :verification_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :next_verification_date, "Следующая поверка", class: "form-label" %>
+    <%= form.date_field :next_verification_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :status, "Статус", class: "form-label" %>
+    <%= form.select :status, Meter.statuses.keys.map { |status| [Meter.statuses[status], status] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :notes, "Примечания", class: "form-label" %>
+    <%= form.text_area :notes, class: "form-control", rows: 3 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.submit "Сохранить", class: "btn btn-primary" %>
+    <%= link_to "Отмена", category_building_object_path(@category, @building_object), class: "btn btn-secondary" %>
+  </div>
+<% end %> 

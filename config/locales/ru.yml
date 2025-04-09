@@ -1,0 +1,151 @@
+ru:
+  activerecord:
+    models:
+      meter: 'Прибор учета'
+      seal: 'Пломба'
+      reading: 'Показание'
+      organization: 'Организация'
+    attributes:
+      meter:
+        model: 'Модель прибора'
+        serial_number: 'Заводской номер'
+        meter_type: 'Тип прибора'
+        verification_date: 'Дата поверки'
+        next_verification_date: 'Следующая поверка'
+        status: 'Статус'
+        notes: 'Примечания'
+      seal:
+        number: 'Номер пломбы'
+        installation_date: 'Дата установки'
+        seal_type: 'Тип пломбы'
+        installed_by: 'Установил'
+      reading:
+        value: 'Показание'
+        reading_date: 'Дата снятия'
+        status: 'Статус'
+        notes: 'Примечания'
+        accepted_by: 'Принял'
+  meters:
+    meter_types:
+      heat_meter: 'Теплосчетчик'
+      water_meter: 'Расходомер'
+      temperature_meter: 'Термометр'
+      pressure_meter: 'Датчик давления'
+    statuses:
+      active: 'В эксплуатации'
+      inactive: 'В поверке'
+      broken: 'Сломан'
+    index:
+      title: 'Приборы учета'
+      add_meter: 'Добавить прибор'
+    new:
+      title: 'Новый прибор учета'
+    edit:
+      title: 'Редактирование прибора учета'
+  seals:
+    types:
+      magnetic: 'Магнитная'
+      lead: 'Свинцовая'
+      plastic: 'Пластиковая'
+      wire: 'Проволочная'
+      security: 'Пломба безопасности'
+      electronic: 'Электронная'
+    index:
+      title: 'Пломбы'
+      add_seal: 'Добавить пломбу'
+    new:
+      title: 'Новая пломба'
+    edit:
+      title: 'Редактирование пломбы'
+  readings:
+    statuses:
+      pending: 'На проверке'
+      verified: 'Проверено'
+      rejected: 'Отклонено'
+      archived: 'В архиве'
+    index:
+      title: 'Показания'
+      add_reading: 'Добавить показание'
+    new:
+      title: 'Новое показание'
+    edit:
+      title: 'Редактирование показания'
+  organizations:
+    types:
+      managing: 'Управляющая организация'
+      service: 'Обслуживающая организация'
+      contractor: 'Подрядная организация'
+      supplier: 'Поставщик'
+      owner: 'Собственник'
+    statuses:
+      active: 'Активная'
+      inactive: 'Неактивная'
+      suspended: 'Приостановлена'
+  helpers:
+    submit:
+      meter:
+        create: 'Создать прибор'
+        update: 'Обновить прибор'
+      seal:
+        create: 'Установить пломбу'
+        update: 'Обновить информацию о пломбе'
+      organization:
+        create: 'Создать организацию'
+        update: 'Обновить информацию'
+      reading:
+        create: 'Добавить показание'
+        update: 'Обновить показание'
+  actions:
+    show: 'Просмотр'
+    edit: 'Редактировать'
+    delete: 'Удалить'
+    back: 'Назад'
+    confirm: 'Вы уверены?'
+    readings: 'Показания'
+    seals: 'Пломбы'
+  common:
+    status: 'Статус'
+    actions: 'Действия'
+    type: 'Тип'
+    date: 'Дата'
+    notes: 'Примечания'
+    label:
+      organization:
+        name: 'Название'
+        full_name: 'Полное наименование'
+        inn: 'ИНН'
+        ogrn: 'ОГРН'
+        kpp: 'КПП'
+        address: 'Адрес'
+        phone: 'Телефон'
+        email: 'Email'
+        website: 'Веб-сайт'
+        director_name: 'ФИО директора'
+        contact_person: 'Контактное лицо'
+        contact_phone: 'Телефон для связи'
+        contact_email: 'Email для связи'
+        notes: 'Примечания'
+        organization_type: 'Тип организации'
+        status: 'Статус'
+      meter:
+        model: 'Модель прибора'
+        serial_number: 'Заводской номер'
+        meter_type: 'Тип прибора'
+        verification_date: 'Дата поверки'
+        next_verification_date: 'Следующая поверка'
+        status: 'Статус'
+        notes: 'Примечания'
+      seal:
+        number: 'Номер пломбы'
+        installation_date: 'Дата установки'
+        seal_type: 'Тип пломбы'
+        installed_by: 'Установил'
+        magnetic: 'Магнитная'
+        plastic: 'Пластиковая'
+        paper: 'Бумажная'
+      reading:
+        value: 'Показание'
+        reading_date: 'Дата снятия'
+        status: 'Статус'
+        notes: 'Примечания'
+        accepted_by: 'Принял' 

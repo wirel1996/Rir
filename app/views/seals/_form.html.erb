@@ -1,0 +1,53 @@
+<%= form_with(model: [@category, @building_object, seal], local: true) do |form| %>
+  <% if seal.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(seal.errors.count, "ошибка") %> не позволяет сохранить пломбу:</h4>
+      <ul>
+        <% seal.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :number, "Номер пломбы", class: "form-label" %>
+    <%= form.text_field :number, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :installation_date, "Дата установки", class: "form-label" %>
+    <%= form.date_field :installation_date, class: "form-control", value: Date.current %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :seal_type, "Тип пломбы", class: "form-label" %>
+    <%= form.select :seal_type, 
+        [
+          ['Магнитная', 'magnetic'],
+          ['Пластиковая', 'plastic'],
+          ['Бумажная', 'paper']
+        ],
+        { include_blank: "Выберите тип пломбы" },
+        class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :sealable_id, "Прибор учета", class: "form-label" %>
+    <%= form.select :sealable_id, 
+        @meters,
+        { include_blank: "Выберите прибор учета" },
+        { class: "form-select" } %>
+    <%= form.hidden_field :sealable_type, value: 'Meter' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :installed_by, "Установил", class: "form-label" %>
+    <%= form.text_field :installed_by, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.submit "Сохранить", class: "btn btn-primary" %>
+    <%= link_to "Назад", category_building_object_path(@category, @building_object), class: "btn btn-secondary" %>
+  </div>
+<% end %> 

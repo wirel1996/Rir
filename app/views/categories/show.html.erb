@@ -1,0 +1,63 @@
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1><%= @category.name %></h1>
+      <% if @category.description.present? %>
+        <p class="text-muted"><%= @category.description %></p>
+      <% end %>
+    </div>
+    <div>
+      <%= link_to 'Добавить объект', new_category_building_object_path(@category), class: 'btn btn-success' %>
+      <%= link_to 'Редактировать категорию', edit_category_path(@category), class: 'btn btn-warning ms-2' %>
+      <%= button_to 'Удалить категорию', @category, method: :delete, class: 'btn btn-danger ms-2', form: { data: { turbo_confirm: 'Вы уверены? Все объекты в этой категории будут удалены.' } } %>
+    </div>
+  </div>
+
+  <div class="row">
+    <% if @category.building_objects.any? %>
+      <% @category.building_objects.each do |building_object| %>
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">
+                <%= building_object.name %>
+                <% if building_object.managing_organization %>
+                  <small class="text-muted">(Управляющая: <%= building_object.managing_organization.name %>)</small>
+                <% end %>
+              </h5>
+              
+              <% if building_object.object_info %>
+                <div class="mb-3">
+                  <p class="mb-1"><strong>Адрес:</strong> <%= building_object.object_info.address %></p>
+                  <p class="mb-1"><strong>Площадь:</strong> <%= building_object.object_info.area %> м²</p>
+                  <p class="mb-1"><strong>Год постройки:</strong> <%= building_object.object_info.year_built %></p>
+                  <p class="mb-1"><strong>Статус:</strong> <%= building_object.object_info.status %></p>
+                </div>
+              <% end %>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <%= link_to 'Просмотр', category_building_object_path(@category, building_object), class: 'btn btn-info btn-sm' %>
+                  <%= link_to 'Редактировать', edit_category_building_object_path(@category, building_object), class: 'btn btn-warning btn-sm' %>
+                </div>
+                <span class="badge bg-secondary">
+                  <%= building_object.object_info ? 'Есть информация' : 'Нет информации' %>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="col-12">
+        <div class="alert alert-info">
+          В этой категории пока нет объектов. <%= link_to 'Добавить объект', new_category_building_object_path(@category) %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-4">
+    <%= link_to 'Назад к категориям', categories_path, class: 'btn btn-secondary' %>
+  </div>
+</div>

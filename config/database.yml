@@ -1,0 +1,16 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: Askit
+  password: Askit123
+  host: db
+  port: 5432
+
+development:
+  <<: *default
+  database: askit_db_development
+
+test:
+  <<: *default
+  database: askit_db_test
