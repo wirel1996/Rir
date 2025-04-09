@@ -231,7 +231,7 @@ GEM
       railties (>= 7.1.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    validates_timeliness (7.0.0)
+    validates_timeliness (7.1.0)
       activemodel (>= 7.0.0, < 8)
       timeliness (>= 0.3.10, < 1)
     web-console (4.2.1)
@@ -266,7 +266,7 @@ DEPENDENCIES
   stimulus-rails
   turbo-rails
   tzinfo-data
-  validates_timeliness (~> 7.0.0)
+  validates_timeliness (~> 7.1.0)
   web-console
 
 RUBY VERSION
