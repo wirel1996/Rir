@@ -50,7 +50,7 @@ gem "bootsnap", require: false
 # Excel file handling
 gem 'roo', '~> 2.10.0'
 gem 'roo-xls'
-gem 'nokogiri', '~> 1.15.0'
+gem 'nokogiri', '~> 1.18.10'
 
 # Browser detection
 gem 'browser'
