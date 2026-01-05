@@ -48,7 +48,7 @@ gem "bootsnap", require: false
 # gem "image_processing", "~> 1.2"
 
 # Excel file handling
-gem 'roo', '~> 2.10.0'
+gem 'roo', '~> 3.0.0'
 gem 'roo-xls'
 gem 'nokogiri', '~> 1.15.0'
 
